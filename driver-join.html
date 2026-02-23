@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Join TransQuick | Partner Registration</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo"><a href="index.html" style="text-decoration:none; color:inherit;">Trans<span>Quick</span></a></div>
+        <a href="index.html" class="btn-secondary" style="color:#222; border-color:#222;">Back to Home</a>
+    </nav>
+
+    <section class="registration-container">
+        <div class="form-header">
+            <h2>Partner with TransQuick</h2>
+            <p>Fill in your details and select your primary service to start earning.</p>
+        </div>
+
+        <form id="driverForm" class="driver-form">
+            <div class="form-group">
+                <label for="fullName">Full Name (as per ID)</label>
+                <input type="text" id="fullName" placeholder="Enter your name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="phone">M-Pesa Phone Number</label>
+                <input type="tel" id="phone" placeholder="0712..." required>
+            </div>
+
+            <div class="form-group">
+                <label for="serviceType">Select Your Service</label>
+                <select id="serviceType" onchange="toggleVehicleFields()" required>
+                    <option value="" disabled selected>-- Choose Service --</option>
+                    <option value="transport">General Transport (Pickup/Lorry)</option>
+                    <option value="water">Water Delivery Tanker</option>
+                    <option value="sand">Sand & Materials Supply</option>
+                    <option value="excavator">Heavy Machinery (Excavator/Backhoe)</option>
+                </select>
+            </div>
+
+            <div id="vehicleDetails" class="hidden-fields">
+                <div class="form-group">
+                    <label for="plateNumber">Vehicle Plate Number</label>
+                    <input type="text" id="plateNumber" placeholder="KAA 001A">
+                </div>
+                <div class="form-group">
+                    <label for="tonnage">Tonnage/Capacity (e.g., 7 Tons or 10,000L)</label>
+                    <input type="text" id="tonnage" placeholder="Enter capacity">
+                </div>
+            </div>
+
+            <button type="submit" class="btn-main-wide">Submit Application</button>
+        </form>
+    </section>
+
+    <script>
+function toggleVehicleFields() {
+    const select = document.getElementById('serviceType');
+    const fields = document.getElementById('vehicleDetails');
+
+    if (select.value === "") {
+        fields.style.display = "none";
+    } else {
+        fields.style.display = "block";
+    }
+}
+</script>
+
+</body>
+</html>

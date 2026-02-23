@@ -1,0 +1,526 @@
+:root {
+    --primary: #FFD700;
+    --dark: #222;
+    --light: #f4f4f4;
+}
+/* General Reset */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Inter', sans-serif; line-height: 1.6; color: #333; scroll-behavior: smooth; }
+
+a { text-decoration: none; color: #333; }
+ul { list-style: none; }
+
+/* Navbar */
+.navbar {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 20px 8%; background: #fff; position: sticky; top: 0; z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+.logo { font-size: 28px; font-weight: 700; color: #222; }
+.logo span { color: #f39c12; }
+.nav-links { display: flex; list-style: none; }
+.nav-links li { margin: 0 20px; }
+.nav-links a { text-decoration: none; color: #444; font-weight: 500; }
+.driver-link { color: #f39c12 !important; font-weight: 700 !important; }
+
+/* Hero Section */
+.hero {
+    background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1350&q=80');
+    background-size: cover; background-position: center;
+    height: 80vh; display: flex; align-items: center; justify-content: center;
+    text-align: center; color: white; padding: 0 20px;
+}
+.hero h1 { font-size: 3.5rem; margin-bottom: 20px; line-height: 1.2; }
+.hero h1 span { color: #f39c12; }
+.hero p { font-size: 1.2rem; max-width: 700px; margin: 0 auto 30px; }
+
+/* Buttons */
+.btn-nav, .btn-primary, .btn-secondary {
+    padding: 12px 25px; border-radius: 5px; text-decoration: none; font-weight: 600; transition: 0.3s;
+}
+.btn-nav { background: #f39c12; color: #fff; }
+.btn-primary { background: #f39c12; color: #fff; margin-right: 15px; }
+.btn-secondary { border: 2px solid #fff; color: #fff; }
+.btn-secondary:hover { background: #fff; color: #222; }
+
+/* Trust Bar */
+.trust-bar {
+    display: flex; justify-content: space-around; background: #222; color: white; padding: 30px 0;
+}
+.stat strong { color: #f39c12; font-size: 1.4rem; }
+/* About Section */
+/* About Section Styling */
+.about-section {
+    padding: 100px 8%;
+    background-color: #fff;
+}
+
+.about-container {
+    display: flex;
+    align-items: center;
+    gap: 60px; /* Space between image and text */
+}
+
+.about-image {
+    flex: 1;
+}
+
+.about-image img {
+    width: 80%;
+    border-radius: 15px;
+    box-shadow: 20px 20px 0px #f39c12; /* Signature Yellow shadow effect */
+}
+
+.about-content {
+    flex: 1;
+}
+
+.sub-title {
+    color: #f39c12;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.about-content h2 {
+    font-size: 2.5rem;
+    color: #222;
+    margin-bottom: 20px;
+    line-height: 1.2;
+}
+
+.about-content p {
+    font-size: 1.1rem;
+    color: #666;
+    margin-bottom: 30px;
+}
+
+.about-features {
+    list-style: none;
+    margin-bottom: 40px;
+}
+
+.about-features li {
+    margin-bottom: 15px;
+    padding-left: 30px;
+    position: relative;
+    font-size: 1rem;
+}
+
+/* Custom Checkmark for the list */
+.about-features li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: #f39c12;
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+/* Responsive Design for Mobile */
+@media (max-width: 992px) {
+    .about-container {
+        flex-direction: column;
+        text-align: center;
+        gap: 40px;
+    }
+    
+    .about-features li {
+        text-align: left;
+    }
+    
+    .about-image img {
+        box-shadow: 10px 10px 0px #f39c12;
+    }
+}
+/* Services Grid */
+.services-container { padding: 80px 8%; background: #f9f9f9; text-align: center; }
+.section-title { margin-bottom: 50px; }
+.services-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px;
+}
+.service-card {
+    background: #fff; padding: 40px; border-radius: 10px; transition: 0.3s;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+.service-card:hover { transform: translateY(-10px); }
+.service-img { font-size: 50px; margin-bottom: 20px; }
+
+/* Responsive */
+@media (max-width: 768px) {
+    .hero h1 { font-size: 2.2rem; }
+    .nav-links { display: none; }
+}
+
+.final-cta {
+    background: url('https://images.unsplash.com/photo-1532634896-26909d0d4b89?auto=format&fit=crop&w=1350&q=80'); /* Professional Construction Image */
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed; /* Parallax effect for a premium feel */
+    position: relative;
+}
+
+.cta-overlay {
+    background: rgba(0, 0, 0, 0.7); /* Darkens the image so text is readable */
+    padding: 100px 8%;
+    display: flex;
+    justify-content: center;
+    text-align: center;
+}
+
+.cta-content h2 {
+    color: #fff;
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+}
+
+.cta-content p {
+    color: #ddd;
+    font-size: 1.2rem;
+    max-width: 600px;
+    margin: 0 auto 40px;
+}
+
+.cta-btns {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+/* Yellow Action Button */
+.btn-yellow {
+    background-color: #f39c12;
+    color: #222;
+    padding: 15px 35px;
+    text-decoration: none;
+    font-weight: 700;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+.btn-yellow:hover {
+    background-color: #d68910;
+    transform: scale(1.05);
+}
+
+/* Outline Button for Drivers */
+.btn-outline-white {
+    border: 2px solid #fff;
+    color: #fff;
+    padding: 15px 35px;
+    text-decoration: none;
+    font-weight: 700;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+.btn-outline-white:hover {
+    background-color: #fff;
+    color: #222;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+    .cta-btns {
+        flex-direction: column;
+    }
+    .cta-content h2 {
+        font-size: 2rem;
+    }
+}
+
+/* Footer Styles */
+.main-footer {
+    background-color: #222; /* Matches your dark theme */
+    color: #bbb;
+    padding: 60px 8% 20px;
+    font-size: 0.9rem;
+}
+
+.footer-container {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+.footer-col {
+    flex: 1;
+    min-width: 200px; /* Ensures columns don't get too thin */
+}
+.footer-col .logo{
+    color: #fff;
+}
+
+
+
+.footer-col h3 {
+    color: #fff;
+    margin-bottom: 25px;
+    font-size: 1.2rem;
+    position: relative;
+}
+
+/* Yellow underline for titles */
+.footer-col h3::after {
+    content: '';
+    width: 40px;
+    height: 3px;
+    background-color: #f39c12;
+    position: absolute;
+    bottom: -8px;
+    left: 0;
+}
+
+.footer-col p {
+    line-height: 1.8;
+}
+
+.footer-col ul {
+    list-style: none;
+}
+
+.footer-col ul li {
+    margin-bottom: 12px;
+}
+
+.footer-col ul li a {
+    color: #bbb;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.footer-col ul li a:hover {
+    color: #f39c12;
+    padding-left: 5px;
+}
+
+/* Social Media Icons */
+.social-links {
+    margin-top: 20px;
+}
+
+.social-links a {
+    display: inline-block;
+    width: 35px;
+    height: 35px;
+    background: #333;
+    color: #fff;
+    text-align: center;
+    line-height: 35px;
+    border-radius: 5px;
+    margin-right: 10px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.social-links a:hover {
+    background: #f39c12;
+    color: #222;
+}
+
+/* Bottom Bar Styling */
+.footer-bottom {
+    text-align: center;
+    padding-top: 25px;
+    border-top: 1px solid #333;
+    color: #777;
+    font-size: 0.8rem;
+}
+
+/* Mobile Adjustments */
+@media (max-width: 768px) {
+    .footer-container {
+        flex-direction: column;
+        text-align: center;
+    }
+    .footer-col h3::after {
+        left: 50%;
+        transform: translateX(-50%);
+    }
+}
+
+.bg-light { background: #f8f9fa; }
+.booking-wrapper { display: flex; justify-content: center; padding: 40px 20px; }
+.booking-card { background: white; width: 100%; max-width: 500px; border-radius: 15px; padding: 30px; box-shadow: 0 10px 25px rgba(0,0,0,0.05); }
+
+/* Stepper */
+.stepper { display: flex; justify-content: space-between; margin-bottom: 30px; border-bottom: 1px solid #eee; padding-bottom: 15px; }
+.step { font-size: 0.8rem; color: #ccc; font-weight: bold; }
+.step.active { color: #f39c12; border-bottom: 2px solid #f39c12; padding-bottom: 13px; }
+
+.input-row {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.input-row .input-group {
+    flex: 1;
+}
+
+.divider {
+    border: 0;
+    border-top: 1px solid #eee;
+    margin: 25px 0;
+}
+
+/* Make sure inputs look good on mobile */
+@media (max-width: 600px) {
+    .input-row {
+        flex-direction: column;
+        gap: 0;
+    }
+}
+/* Service Selector Grid */
+.service-selector { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 25px; }
+.s-btn { padding: 15px; border: 2px solid #eee; border-radius: 10px; text-align: center; cursor: pointer; transition: 0.2s; font-weight: 600; }
+.s-btn:hover, .s-btn.selected { border-color: #f39c12; background: #fffdf0; color: #f39c12; }
+
+/* Forms */
+.hidden { display: none; }
+h3 { margin-bottom: 20px; color: #222; }
+.input-group { margin-bottom: 20px; }
+.input-group label { display: block; margin-bottom: 8px; font-weight: 600; }
+.input-group input { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; }
+
+.map-mock { height: 150px; background: #e9ecef; border-radius: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #666; margin-bottom: 20px; border: 2px dashed #ccc; }
+
+/* Invoice */
+.invoice { background: #fdfdfd; padding: 20px; border: 1px solid #eee; border-radius: 10px; margin-bottom: 20px; }
+.inv-row { display: flex; justify-content: space-between; margin-bottom: 10px; }
+.total { font-weight: bold; font-size: 1.2rem; color: #222; }
+
+/* Buttons */
+.btn-next, .btn-pay { width: 100%; background: #f39c12; color: white; border: none; padding: 15px; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 1rem; }
+.btn-row { display: flex; gap: 10px; }
+.btn-back { background: #eee; border: none; padding: 15px; border-radius: 8px; cursor: pointer; }
+.payment-box { text-align: center; margin: 20px 0; padding: 15px; border: 1px solid #85bb65; border-radius: 10px; background: #f0fff0; }
+
+
+/* ===============================
+   REGISTRATION PAGE
+================================ */
+
+/* Container */
+.registration-container {
+    max-width: 650px;
+    margin: 60px auto;
+    padding: 40px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+/* Header */
+.form-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.form-header h2 {
+    font-size: 28px;
+    color: var(--dark);
+    margin-bottom: 8px;
+}
+
+.form-header p {
+    color: #777;
+    font-size: 15px;
+}
+
+/* Form Layout */
+.driver-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+/* Input Groups */
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    font-weight: 600;
+    margin-bottom: 6px;
+    font-size: 14px;
+}
+
+/* Inputs & Select */
+.form-group input,
+.form-group select {
+    padding: 12px 14px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 15px;
+    transition: 0.3s ease;
+    background: #fafafa;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: var(--primary);
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.15);
+}
+
+/* Hidden vehicle fields */
+.hidden-fields {
+    display: none;
+    padding: 15px;
+    background: #f9f9f9;
+    border-radius: 10px;
+    border: 1px dashed #ddd;
+}
+
+/* Submit Button */
+.btn-main-wide {
+    margin-top: 10px;
+    padding: 14px;
+    border: none;
+    background: var(--primary);
+    color: #222;
+    font-size: 16px;
+    font-weight: 700;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.btn-main-wide:hover {
+    background: #e6c200;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+}
+
+/* Secondary Button (Back to Home) */
+.btn-secondary {
+    padding: 8px 18px;
+    border: 2px solid;
+    border-radius: 6px;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+.btn-secondary:hover {
+    background: #222;
+    color: #fff !important;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .registration-container {
+        margin: 30px 20px;
+        padding: 25px;
+    }
+
+    .form-header h2 {
+        font-size: 24px;
+    }
+}

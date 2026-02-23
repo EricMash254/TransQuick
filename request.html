@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Request Service | TransQuick</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+    <nav class="navbar">
+        <div class="logo"><a href="index.html">Trans<span>Quick</span></a></div>
+        <a href="index.html" class="back-link">✕ Cancel</a>
+    </nav>
+
+    <div class="booking-wrapper">
+        <div class="booking-card">
+            <div class="stepper">
+                <div class="step active" id="s1">1. Service</div>
+                <div class="step" id="s2">2. Location</div>
+                <div class="step" id="s3">3. Payment</div>
+            </div>
+
+            <form id="requestForm">
+                <div class="step-content" id="step1">
+                    <h3>Your Details</h3>
+                <div class="input-row">
+                 <div class="input-group">
+            <label>Full Name</label>
+            <input type="text" id="cust-name" placeholder="e.g. John Doe" required>
+            </div>
+           <div class="input-group">
+            <label>M-Pesa Number</label>
+            <input type="tel" id="cust-phone" placeholder="0712345678" required>
+         </div>
+    </div>
+
+    <hr class="divider">
+                    <h3>What do you need?</h3>
+                    <div class="service-selector">
+                        <div class="s-btn" onclick="setService('water', '💧 Water')">Water</div>
+                        <div class="s-btn" onclick="setService('transport', '🚚 Transport')">Transport</div>
+                        <div class="s-btn" onclick="setService('sand', '⌛ Sand')">Sand</div>
+                        <div class="s-btn" onclick="setService('excavator', '🚜 Excavator')">Excavator</div>
+                    </div>
+
+                    <div id="dynamic-options" class="hidden">
+                        <h4 id="option-title">Select Capacity</h4>
+                        <div class="options-grid" id="options-container">
+                            </div>
+                    </div>
+                    <button type="button" class="btn-next" onclick="goToStep(2)">Next: Location</button>
+                </div>
+
+                <div class="step-content hidden" id="step2">
+                    <h3>Where is the site?</h3>
+                    <div class="input-group">
+                        <label>Estate / Road Name</label>
+                        <input type="text" id="loc-name" placeholder="e.g. Ruiru, near Kimbo">
+                    </div>
+                    <div class="map-mock">
+                        <p>📍 Google Maps Integration</p>
+                        <small>Pin your exact delivery spot</small>
+                    </div>
+                    <div class="btn-row">
+                        <button type="button" class="btn-back" onclick="goToStep(1)">Back</button>
+                        <button type="button" class="btn-next" onclick="calculateTotal()">Next: Summary</button>
+                    </div>
+                </div>
+
+                <div class="step-content hidden" id="step3">
+                    <h3>Confirm Order</h3>
+                    <div class="invoice">
+                        <div class="inv-row"><span>Service:</span> <span id="summary-service">-</span></div>
+                        <div class="inv-row"><span>Details:</span> <span id="summary-detail">-</span></div>
+                        <div class="inv-row"><span>Location:</span> <span id="summary-loc">-</span></div>
+                        <hr>
+                        <div class="inv-row total"><span>Total Cost:</span> <span id="summary-price">KSh 0</span></div>
+                    </div>
+                    
+                    <div class="payment-box">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/1/15/M-PESA_LOGO-01.svg" alt="M-Pesa" width="100">
+                        <p>An STK Push will be sent to your phone.</p>
+                    </div>
+
+                    <div class="btn-row">
+                        <button type="button" class="btn-back" onclick="goToStep(2)">Back</button>
+                        <button type="submit" class="btn-pay">Pay KSh <span id="btn-price">0</span></button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="assets/js/request.js"></script>
+</body>
+</html>
